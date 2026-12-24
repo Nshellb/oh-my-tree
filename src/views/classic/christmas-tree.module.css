@@ -1,0 +1,29 @@
+.light {
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes glow {
+  50% {
+    opacity: 0.6;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light,
+  .glow {
+    animation: none;
+  }
+}

@@ -1,22 +1,28 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant view-3d (&:where([data-view="3d"], [data-view="3d"] *));
+@custom-variant retro (&:where([data-view="retro"], [data-view="retro"] *));
+
 :root {
+  color-scheme: light;
   --background: #ffffff;
+  /* White would not show up on the white page. */
+  --snowflake: #8dbbe2;
   --foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0e1622;
+  --snowflake: #ffffff;
+  --foreground: #ededed;
 }
 
 body {

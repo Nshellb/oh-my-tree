@@ -1,0 +1,48 @@
+/*
+ * The size and height follow the tree, which is as tall as the window allows and
+ * never wider than it: see the tree in classic-view.tsx.
+ */
+.sleigh {
+  --tree: min(100dvh - 2rem, (100vw - 2rem) * 1.308, 879px);
+  position: absolute;
+  left: 0;
+  top: calc(50% - var(--tree) * var(--rise));
+  width: calc(var(--tree) * 0.19);
+  animation:
+    fly 26s linear 1.5s infinite backwards,
+    bob 2.6s ease-in-out infinite alternate;
+}
+
+/* Crosses the sky, then stays away for a while. */
+@keyframes fly {
+  from {
+    translate: -100%;
+    visibility: visible;
+  }
+  65% {
+    translate: 100vw;
+    visibility: visible;
+  }
+  65.01%,
+  to {
+    translate: 100vw;
+    visibility: hidden;
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-9%) rotate(-3deg);
+  }
+  to {
+    transform: translateY(9%) rotate(2deg);
+  }
+}
+
+/* Parked in the sky beside the treetop. */
+@media (prefers-reduced-motion: reduce) {
+  .sleigh {
+    animation: none;
+    translate: 10vw;
+  }
+}

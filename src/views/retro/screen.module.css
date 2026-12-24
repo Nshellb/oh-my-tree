@@ -1,0 +1,89 @@
+/*
+ * One beat of the screen. Everything moves in whole steps of it, using only
+ * transform, translate and opacity, so nothing is laid out or painted again.
+ * Lights change once per beat and a full blink takes two: under three flashes a
+ * second, the limit for photosensitive visitors.
+ */
+.screen {
+  --beat: 0.4s;
+  animation: boot 0.72s steps(9);
+}
+
+@keyframes boot {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.lightsA,
+.lightsB {
+  will-change: opacity;
+  animation: blink calc(var(--beat) * 2) step-end infinite;
+}
+
+.lightsB {
+  opacity: 0;
+  animation-delay: calc(var(--beat) * -1);
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Holds the flakes twice, one screen above the other, so the loop has no seam. */
+.snow {
+  will-change: transform;
+  animation:
+    fall calc(var(--beat) * var(--beats-per-row) * var(--rows))
+      steps(var(--rows)) infinite,
+    sway calc(var(--beat) * 12) step-end infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sleigh {
+  will-change: transform;
+  animation: fly calc(var(--beat) * var(--steps)) steps(var(--steps))
+    calc(var(--beat) * 5) infinite backwards;
+}
+
+@keyframes fly {
+  from {
+    transform: translateX(var(--from));
+  }
+  to {
+    transform: translateX(var(--to));
+  }
+}
+
+@keyframes sway {
+  50% {
+    translate: var(--cell);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .lightsA,
+  .lightsB,
+  .sleigh,
+  .snow {
+    animation: none;
+  }
+}

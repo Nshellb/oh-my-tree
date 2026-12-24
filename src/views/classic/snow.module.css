@@ -1,0 +1,65 @@
+.flake {
+  position: absolute;
+  top: 0;
+  animation:
+    fall var(--duration) linear var(--delay) infinite,
+    sway 5s ease-in-out var(--delay) infinite alternate;
+}
+
+.dot {
+  border-radius: 50%;
+  background: var(--snowflake);
+}
+
+.crystal {
+  fill: none;
+  stroke: var(--snowflake);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+/* Wider screens show more flakes, so the snow stays equally dense. */
+@media (width < 1280px) {
+  .flake:nth-child(n + 81) {
+    display: none;
+  }
+}
+
+@media (width < 1920px) {
+  .flake:nth-child(n + 131) {
+    display: none;
+  }
+}
+
+@media (width < 2560px) {
+  .flake:nth-child(n + 201) {
+    display: none;
+  }
+}
+
+@keyframes fall {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 100vh;
+  }
+}
+
+/* Crystals also turn; --spin is not set for the dots. */
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1)) rotate(0deg);
+  }
+  to {
+    transform: translateX(var(--sway)) rotate(var(--spin, 0deg));
+  }
+}
+
+/* Still flakes scattered over the page instead of falling ones. */
+@media (prefers-reduced-motion: reduce) {
+  .flake {
+    animation: none;
+    translate: 0 var(--rest);
+  }
+}

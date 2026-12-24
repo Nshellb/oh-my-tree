@@ -1,0 +1,24 @@
+/* Terminal colours of the retro view: ink on white paper by day, phosphor by night. */
+:root[data-view="retro"] {
+  --term-bg: #ffffff;
+  --term-dim: #9bb59f;
+  --term-green: #13702f;
+  --term-gold: #b06a00;
+  --term-red: #cc2b25;
+  --term-blue: #1766c2;
+  --term-white: #5b6f80;
+  --term-sleigh: #4f9d69;
+  --background: var(--term-bg);
+}
+
+:root[data-view="retro"][data-theme="dark"] {
+  --term-bg: #040804;
+  --term-dim: #1f7a35;
+  --term-green: #3fd65c;
+  --term-gold: #ffd45e;
+  --term-red: #ff6b5e;
+  --term-blue: #7fdbff;
+  --term-white: #dfeadf;
+  --term-sleigh: #1a5f2c;
+  --background: var(--term-bg);
+}

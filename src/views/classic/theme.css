@@ -1,0 +1,12 @@
+/* What is white at night needs a tint to show up on the white page. */
+:root {
+  --snow-ground: #e2edf6;
+  --snow-shade: #c0d3e2;
+  --silver: #c3d2df;
+}
+
+:root[data-theme="dark"] {
+  --snow-ground: #dfeaf2;
+  --snow-shade: #b4c8d8;
+  --silver: #e9eef2;
+}
