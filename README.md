@@ -19,9 +19,9 @@ A twinkling Christmas tree for your browser, in three styles.<br>
 
 <table>
 <tr>
-<td width="33%"><picture><source media="(prefers-color-scheme: light)" srcset="docs/classic-light.webp"><img src="docs/classic-dark.webp" alt="Classic view: an illustrated tree in falling snow" width="100%"></picture></td>
-<td width="33%"><picture><source media="(prefers-color-scheme: light)" srcset="docs/3d-light.webp"><img src="docs/3d-dark.webp" alt="3D view: a tree you can rotate, with a spiral light string" width="100%"></picture></td>
-<td width="33%"><picture><source media="(prefers-color-scheme: light)" srcset="docs/retro-light.webp"><img src="docs/retro-dark.webp" alt="Retro view: a tree drawn in ASCII characters" width="100%"></picture></td>
+<td width="33%"><img src="docs/classic-dark.webp" alt="Classic view: an illustrated tree in falling snow" width="100%"></td>
+<td width="33%"><img src="docs/3d-dark.webp" alt="3D view: a tree you can rotate, with a spiral light string" width="100%"></td>
+<td width="33%"><img src="docs/retro-dark.webp" alt="Retro view: a tree drawn in ASCII characters" width="100%"></td>
 </tr>
 <tr>
 <td align="center"><b>classic</b></td>
